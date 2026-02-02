@@ -1,0 +1,12 @@
+from django.contrib import admin
+
+from .models import Profile, Subject
+
+@admin.register(Profile)
+class ProfileAdmin(admin.ModelAdmin):
+    list_display = ("user", "full_name", "created_at")
+    search_fields = ("user__username", "full_name")
+@admin.register(Subject)
+class SubjectAdmin(admin.ModelAdmin):
+    list_display = ("name", "description", "user")
+    search_fields = ("name", "description")
